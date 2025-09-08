@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control Futurista - CRUCE TV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PANEL DE CONTROL FUTURISTA - CRUCE TV</h1>
+            <p>Gestiona tu contenido y personaliza la experiencia visual</p>
+        </div>
+        
+        <div class="dashboard">
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-tv"></i>
+                    <h2>Reproductor en Vivo</h2>
+                </div>
+                
+                <div class="player-container pulse">
+                    <iframe id="okru-player" src="https://ok.ru/videoembed/1981708503629?nochat=1&autoplay=1&controls=0&rel=0&showinfo=0&modestbranding=1&iv_load_policy=3&fs=0&disablekb=1&autoplay=1&mute=0&playsinline=1&st._disableBlur=1&st._aid=logo&hd=1&quality=highest" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+                    
+                    <div class="player-overlay">
+                        <div class="player-title">CRUCE TV - Emitiendo: Hits 90s</div>
+                        <div class="player-controls">
+                            <button class="btn btn-success" id="play-btn"><i class="fas fa-play"></i> Reproducir</button>
+                            <button class="btn btn-warning" id="pause-btn"><i class="fas fa-pause"></i> Pausar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="status-indicator">
+                    <div class="status-dot status-on" id="status-dot"></div>
+                    <span id="status-text">En vivo - 256 espectadores</span>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Volumen</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="80" class="slider" id="volume-slider">
+                        <div class="slider-value" id="volume-value">80%</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Calidad de Video</label>
+                    <select id="quality-select">
+                        <option value="auto">Automática</option>
+                        <option value="highest" selected>Más Alta (1080p)</option>
+                        <option value="high">Alta (720p)</option>
+                        <option value="medium">Media (480p)</option>
+                        <option value="low">Baja (360p)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h2>Controles de Reproducción</h2>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" id="play-btn-2"><i class="fas fa-play"></i> Reproducir</button>
+                    <button class="btn btn-warning" id="pause-btn-2"><i class="fas fa-pause"></i> Pausar</button>
+                    <button class="btn btn-danger" id="stop-btn"><i class="fas fa-stop"></i> Detener</button>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Navegación</label>
+                    <div class="btn-group">
+                        <button class="btn" id="prev-btn"><i class="fas fa-step-backward"></i> Anterior</button>
+                        <button class="btn" id="next-btn"><i class="fas fa-step-forward"></i> Siguiente</button>
+                        <button class="btn" id="random-btn"><i class="fas fa-random"></i> Aleatorio</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Modo de Pantalla</label>
+                    <div class="btn-group">
+                        <button class="btn" id="fullscreen-btn"><i class="fas fa-expand"></i> Pantalla Completa</button>
+                        <button class="btn" id="exit-fullscreen-btn" style="display:none;"><i class="fas fa-compress"></i> Salir de Pantalla Completa</button>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Ajustes de Reproducción</label>
+                    <div class="toggle-label">
+                        <span class="toggle-text">Reproducción Automática</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoplay-toggle" checked>
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-label">
+                        <span class="toggle-text">Modo Silencio</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="mute-toggle">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="toggle-label">
+                        <span class="toggle-text">Bucle de Reproducción</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="loop-toggle">
+                            <span class="slider-toggle"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-paint-brush"></i>
+                    <h2>Efectos Visuales</h2>
+                </div>
+                
+                <div class="visual-effects">
+                    <div class="effect-btn active" id="crt-effect">
+                        <i class="fas fa-tv"></i>
+                        <span>CRT</span>
+                    </div>
+                    
+                    <div class="effect-btn" id="flicker-effect">
+                        <i class="fas fa-bolt"></i>
+                        <span>Parpadeo</span>
+                    </div>
+                    
+                    <div class="effect-btn" id="snow-effect">
+                        <i class="fas fa-snowflake"></i>
+                        <span>Nieve</span>
+                    </div>
+                    
+                    <div class="effect-btn" id="vhs-effect">
+                        <i class="fas fa-film"></i>
+                        <span>VHS</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Intensidad del Efecto</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="70" class="slider" id="effect-intensity">
+                        <div class="slider-value" id="effect-intensity-value">70%</div>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Personalizar Título</label>
+                    <input type="text" id="video-title" value="CRUCE TV - Hits 90s">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Color de Acento</label>
+                    <input type="color" id="accent-color" value="#00a8ff">
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-header">
+                    <i class="fas fa-cog"></i>
+                    <h2>Configuración Avanzada</h2>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">ID de Video</label>
+                    <input type="text" id="video-id" value="1981708503629" placeholder="Ingresa el ID del video">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 5px;">El ID es la parte numérica de la URL de Ok.ru</p>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Mensaje de Banner</label>
+                    <input type="text" id="banner-message" value="SÍGUENOS EN NUESTRAS REDES SOCIALES @CRUCETV">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Próximo Video</label>
+                    <input type="text" id="next-video" value="Hits 90s - Mezcla Especial">
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-success" id="save-btn"><i class="fas fa-save"></i> Guardar Configuración</button>
+                    <button class="btn" id="reset-btn"><i class="fas fa-sync"></i> Restablecer</button>
+                    <button class="btn" id="code-btn"><i class="fas fa-code"></i> Generar Código</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Panel de Control CRUCE TV &copy; 2023 - Diseño Futurista v2.0</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
